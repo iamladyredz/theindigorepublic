@@ -228,7 +228,7 @@
     <div class="pf-head">
       <p class="pf-live"><i aria-hidden="true"></i>Start a project</p>
       <h2 id="pf-title">Tell us what you’re working on.</h2>
-      <p class="pf-p" id="pf-sub">This goes straight to Ryan and Marissa. A producer reads every message and replies with a plain answer on what it takes.</p>
+      <p class="pf-p" id="pf-sub">This goes straight to Ryan. A producer reads every message and replies with a plain answer on what it takes.</p>
     </div>
 
     <div class="pf-dir">
@@ -240,12 +240,12 @@
     </div>
 
     <div class="pf-r">
-    <form id="pf-form" action="https://formsubmit.co/ryan@theindigorepublic.com" method="POST" novalidate>
-      <input type="hidden" name="_cc" value="marissa@theindigorepublic.com">
-      <input type="hidden" name="_subject" value="New project enquiry from theindigorepublic.com">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form id="pf-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="3e4908d9-08db-45bd-a82a-84230a244235">
+      <input type="hidden" name="subject" value="New project enquiry from theindigorepublic.com">
+      <input type="hidden" name="from_name" value="The Indigo Republic website">
+      <input type="hidden" name="redirect" value="https://theindigorepublic.com/">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="pf-2">
         <div class="fld">
@@ -291,7 +291,7 @@
 
       <div class="pf-ft">
         <button type="submit" class="bb"><span class="pf-go">Send to the team</span><span aria-hidden="true">↗</span></button>
-        <span class="pf-note">Goes to Ryan, with Marissa copied.</span>
+        <span class="pf-note">Goes straight to Ryan’s inbox.</span>
       </div>
     </form>
 
@@ -410,7 +410,7 @@
   const showDone = (html, cls = '') => { done.className = 'pf-done ' + cls; done.innerHTML = html; form.hidden = true; done.hidden = false; done.focus(); };
   const sent = d => showDone(`
       <h3>Thank you, ${esc(d.name.split(/\s+/)[0])}.</h3>
-      <p>Your message is with Ryan and Marissa. We’ll reply to <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>.</p>
+      <p>Your message is with Ryan. We’ll reply to <b>${esc(d.email)}</b>.</p>
       <div class="pf-ft"><button type="button" class="bb" data-pf-close><span>Close</span><span aria-hidden="true">×</span></button></div>`);
   const addr = (v, who) => `<button type="button" class="cpy" data-copy="${v}" aria-label="Copy ${who}’s email address, ${v}"><span class="ad">${v}</span><i class="ci" aria-hidden="true"><svg class="c" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9.5" height="9.5"/><path d="M11 1.5H1.5V11"/></svg><svg class="k" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8.5l4 4L14 3.5"/></svg></i></button>`;
   const notSent = d => {
@@ -435,13 +435,13 @@
     tried = true;
     if (!check()) return;
     const d = fields();
-    if (form._honey.value) { sent(d); wasSent = true; return; }
+    if (form.botcheck.checked) { sent(d); wasSent = true; return; }
     busy = true; send.setAttribute('aria-disabled', 'true'); go.textContent = 'Sending…';
     const fd = new FormData(form);
-    fd.set('_subject', subjectOf(d)); fd.set('_replyto', d.email);
+    fd.set('subject', subjectOf(d)); fd.set('replyto', d.email); fd.delete('redirect'); fd.delete('botcheck');
     try {
       const ac = new AbortController(), t = setTimeout(() => ac.abort(), 15000);
-      const r = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: fd, signal: ac.signal });
+      const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: fd, signal: ac.signal });
       clearTimeout(t);
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'HTTP ' + r.status);
