@@ -79,55 +79,67 @@
   footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:24px var(--pad) 32px;border-top:var(--rule);font:500 11px/1.6 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
   footer a:hover{color:var(--ink)}
 
-  /* Start a project: a small form in a modal dialog */
+  /* Start a project: a form dialog styled like the contact page of the full site (dark, thin lines, mono chips) */
   html:has(.pf[open]){overflow:hidden}
-  .pf{width:min(688px,calc(100% - 32px));max-width:none;max-height:calc(100svh - 32px);margin:auto;padding:0;border:var(--rule);background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
-  .pf::backdrop{background:rgba(11,11,11,.55)}
-  .pf[open]{animation:pfin .4s cubic-bezier(.22,1,.36,1)}
+  .pf{--bg:#050505;--fg:#f1efea;--dim:#bdbab3;--lab:#cfccc6;--mu:#96938d;--ln:rgba(255,255,255,.14);--hot:#ff3b30;--hot2:#ff6b5e;
+      width:min(1120px,calc(100% - 48px));max-width:none;max-height:calc(100svh - 48px);margin:auto;padding:0;border:1px solid var(--ln);background:var(--bg);color:var(--fg);overflow:auto;overscroll-behavior:contain;color-scheme:dark}
+  .pf::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  .pf[open]{animation:pfin .45s cubic-bezier(.22,1,.36,1)}
   @keyframes pfin{from{opacity:0;transform:translateY(16px)}}
-  .pf-in{padding:32px 40px 40px}
-  .pf-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:24px;margin-bottom:32px;border-bottom:var(--rule)}
-  .pf-hd small{display:flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-  .pf-hd small i{display:block;width:8px;height:8px;border-radius:50%;background:var(--rec)}
-  .pf h2{margin-top:16px;font:700 clamp(28px,3.4vw,40px)/1 var(--wide);letter-spacing:-.03em;text-transform:uppercase}
-  .pf-hd p{margin-top:16px;font-size:15px;line-height:1.5;color:var(--text)}
-  .pf-x{flex:none;position:relative;display:grid;place-items:center;width:40px;height:40px;padding:0;border:var(--rule);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
-  .pf-x svg{width:14px;height:14px}
-  .pf-x:hover{background:var(--ink);color:#fff}
-  .pf-x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-  .pf form{display:grid;gap:24px}
-  .pf-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .fld{display:flex;flex-direction:column;gap:8px;min-width:0}
-  .lbl,.pf legend{font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-  .lbl em,.pf legend em{font-style:normal;letter-spacing:.06em;text-transform:none}
-  .fld input,.fld textarea{width:100%;padding:8px 0;border:0;border-bottom:var(--rule);border-radius:0;background:none;color:var(--ink);font:400 17px/1.45 var(--sans);-webkit-appearance:none;appearance:none}
-  .fld textarea{min-height:88px;resize:vertical}
-  .fld input::placeholder,.fld textarea::placeholder{color:var(--mute);opacity:1}
-  .fld input:focus-visible,.fld textarea:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-  .fld [aria-invalid=true]{border-bottom-color:var(--rec)}
-  .err{display:flex;align-items:center;gap:8px;font:500 13px/1.4 var(--sans);color:var(--text)}
-  .err::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--rec)}
+  .pf-in{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);padding:clamp(40px,4.4vw,64px)}
+  .pf-live{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
+  .pf-live i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(255,59,48,.18);animation:pfblink 1.6s infinite}
+  @keyframes pfblink{50%{opacity:.35}}
+  .pf h2{margin:18px 0 20px;font:900 clamp(34px,3.7vw,60px)/.9 var(--wide);font-stretch:122%;letter-spacing:-.035em;text-transform:uppercase}
+  .pf-p{max-width:42ch;margin-bottom:32px;font-size:16px;line-height:1.55;color:var(--dim)}
+  .pf-people{list-style:none;padding:0}
+  .pf-people li{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--ln)}
+  .pf-people span{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+  .pf-people a{align-self:flex-start;font-size:17px;color:var(--fg);border-bottom:1px solid rgba(241,239,234,.35);transition:color .2s,border-color .2s;overflow-wrap:anywhere}
+  .pf-people a[href^="tel:"]{color:var(--hot2);border-bottom-color:rgba(255,107,94,.35)}
+  .pf-people a:hover{color:#fff;border-bottom-color:#fff}
+  .pf a:focus-visible,.pf button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+  .pf-x{position:absolute;top:20px;right:20px;z-index:1;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(241,239,234,.3);border-radius:50%;background:transparent;color:var(--fg);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .pf-x svg{width:13px;height:13px}
+  .pf-x:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+  .pf-r{min-width:0}
+  .pf form{display:flex;flex-direction:column;gap:18px}
+  .pf-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .fld{display:flex;flex-direction:column;min-width:0}
+  .lbl,.pf legend{display:block;margin-bottom:8px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--lab)}
+  .lbl em,.pf legend em{margin-left:6px;font-style:normal;color:var(--mu)}
+  .fld input,.fld textarea{width:100%;padding:14px 0 12px;border:0;border-bottom:1px solid rgba(241,239,234,.25);border-radius:0;background:transparent;color:var(--fg);font:400 16px/1.45 var(--sans);-webkit-appearance:none;appearance:none;transition:border-color .25s,box-shadow .25s}
+  .fld textarea{min-height:136px;resize:vertical}
+  .fld input::placeholder,.fld textarea::placeholder{color:#6f6c66;opacity:1}
+  .fld input:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--fg);box-shadow:0 1px 0 var(--fg)}
+  .fld [aria-invalid=true]{border-bottom-color:var(--hot2)}
+  .err{display:flex;align-items:center;gap:8px;margin-top:8px;font:500 13px/1.4 var(--sans);color:#e9e6df}
+  .err::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--hot)}
   .err:empty{display:none}
-  .pf fieldset{min-width:0;padding:0;border:0}
-  .pf legend{padding:0;margin-bottom:8px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-  .chips label{position:relative;display:inline-flex}
+  .pf fieldset{min-width:0;margin:0;padding:0;border:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{position:relative;display:inline-flex;cursor:pointer}
   .chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-  .chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:var(--rule);border-radius:999px;font:500 15px/1 var(--sans);transition:background .2s,color .2s,box-shadow .2s}
-  .chips label:hover span{box-shadow:inset 0 0 0 1px var(--ink)}
-  .chips input:checked+span{background:var(--ink);color:#fff}
-  .chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
-  .chips[aria-invalid=true] span{border-color:var(--rec)}
+  .chips span{display:flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid rgba(241,239,234,.22);border-radius:99px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+  .chips span::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+  .chips label:hover span{border-color:var(--c)}
+  .chips input:checked+span{background:var(--c);border-color:var(--c);color:#0b0b0b}
+  .chips input:checked+span::before{background:#0b0b0b}
+  .chips input:focus-visible+span{outline:2px solid var(--fg);outline-offset:2px}
+  .chips[aria-invalid=true] span{border-color:rgba(255,107,94,.6)}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  .pf-ft{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding-top:8px}
-  .pf-ft p{font-size:15px;color:var(--text)}
-  .pf-ft p a{font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink)}
-  .pf-done{display:grid;gap:16px}
+  .pf .bb span{min-height:52px;padding:0 26px;background:rgba(241,239,234,.1);color:var(--fg);font:500 15px/1 var(--sans)}
+  .pf .bb span+span{padding:0 16px}
+  .pf .bb:hover span:first-child,.pf .bb:focus-visible span:first-child{background:var(--rec);color:#0b0b0b}
+  .pf-ft{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
+  .pf-note{font-size:13px;color:var(--mu)}
+  .pf-note a{color:var(--fg);border-bottom:1px solid rgba(241,239,234,.35)}
+  .pf-done{display:grid;gap:16px;padding:24px 24px 28px;border-left:2px solid var(--fg);background:rgba(241,239,234,.05)}
+  .pf-done.mail{border-left-color:var(--hot2)}
   .pf-done:focus{outline:none}
-  .pf-done h3{font:700 clamp(24px,2.6vw,32px)/1.05 var(--wide);letter-spacing:-.03em;text-transform:uppercase}
-  .pf-done p{max-width:48ch;font-size:17px;line-height:1.55;color:var(--text)}
-  .pf-done p a{font-weight:600;color:var(--ink);border-bottom:2px solid var(--ink);overflow-wrap:anywhere}
-  .pf-done .pf-ft{padding-top:16px}
+  .pf-done h3{font:900 clamp(24px,2.4vw,34px)/.95 var(--wide);font-stretch:118%;letter-spacing:-.025em;text-transform:uppercase}
+  .pf-done p{max-width:48ch;font-size:16px;line-height:1.55;color:var(--dim)}
+  .pf-done p a{color:var(--fg);border-bottom:1px solid rgba(241,239,234,.35);overflow-wrap:anywhere}
 
   .rise{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.22,1,.36,1) forwards}
   .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
@@ -136,14 +148,18 @@
     .reach{grid-template-columns:1fr}
     .reach > *{padding:24px 0}
     .reach > * + *{padding-left:0;border-left:0;border-top:var(--rule)}
+    .pf-in{grid-template-columns:1fr;gap:32px}
+    .pf h2{font-size:clamp(30px,7.4vw,48px);margin:16px 0}
+    .pf-p{margin-bottom:0}
+    .pf-people{display:none}
   }
   @media (max-width:640px){
     .top{padding-top:24px}.status{display:none}
     h1{font-size:10.4vw}
     .lede{margin-top:24px}.reach{margin-top:48px}.go{margin-top:40px}
     .pf{width:calc(100% - 16px);max-height:calc(100svh - 16px)}
-    .pf-in{padding:24px 24px 32px}
-    .pf-hd{margin-bottom:24px}
+    .pf-in{padding:56px 24px 32px}
+    .pf-x{top:12px;right:12px}
     .pf-2{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
@@ -182,15 +198,20 @@
 
 <dialog class="pf" id="pf" aria-labelledby="pf-title" aria-describedby="pf-sub">
   <div class="pf-in">
-    <div class="pf-hd">
-      <div>
-        <small><i aria-hidden="true"></i>Start a project</small>
-        <h2 id="pf-title">Tell us what you’re making</h2>
-        <p id="pf-sub">This goes straight to Ryan and Marissa, our co-founders.</p>
-      </div>
-      <button type="button" class="pf-x" data-pf-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    <button type="button" class="pf-x" data-pf-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+
+    <div class="pf-l">
+      <p class="pf-live"><i aria-hidden="true"></i>Start a project</p>
+      <h2 id="pf-title">Tell us what you’re working on.</h2>
+      <p class="pf-p" id="pf-sub">This goes straight to Ryan and Marissa. A producer reads every message and replies with a plain answer on what it takes.</p>
+      <ul class="pf-people">
+        <li><span>Ryan Jordan · Co-founder and CEO, director</span><a href="mailto:ryan@theindigorepublic.com">ryan@theindigorepublic.com</a></li>
+        <li><span>Marissa Arguijo · Co-founder, producer</span><a href="mailto:marissa@theindigorepublic.com">marissa@theindigorepublic.com</a></li>
+        <li><span>Phone</span><a href="tel:+12405483771">+1 (240) 548-3771</a></li>
+      </ul>
     </div>
 
+    <div class="pf-r">
     <form id="pf-form" action="https://formsubmit.co/ryan@theindigorepublic.com" method="POST" novalidate>
       <input type="hidden" name="_cc" value="marissa@theindigorepublic.com">
       <input type="hidden" name="_subject" value="New project enquiry from theindigorepublic.com">
@@ -211,36 +232,43 @@
         </div>
       </div>
 
-      <div class="fld">
-        <label class="lbl" for="pf-org">Organization <em>(optional)</em></label>
-        <input id="pf-org" name="organization" autocomplete="organization">
+      <div class="pf-2">
+        <div class="fld">
+          <label class="lbl" for="pf-org">Organization <em>optional</em></label>
+          <input id="pf-org" name="organization" autocomplete="organization">
+        </div>
+        <div class="fld">
+          <label class="lbl" for="pf-phone">Phone <em>optional</em></label>
+          <input id="pf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
       </div>
 
       <fieldset aria-describedby="pf-type-e">
         <legend>What’s the project?</legend>
         <div class="chips" id="pf-type" role="radiogroup" aria-required="true">
-          <label><input type="radio" name="project" value="Film" required><span>Film</span></label>
-          <label><input type="radio" name="project" value="Documentary"><span>Documentary</span></label>
-          <label><input type="radio" name="project" value="Livestream"><span>Livestream</span></label>
-          <label><input type="radio" name="project" value="Post-production"><span>Post-production</span></label>
-          <label><input type="radio" name="project" value="Other"><span>Other</span></label>
+          <label style="--c:#4fb3a9"><input type="radio" name="project" value="Film" required><span>Film</span></label>
+          <label style="--c:#e2a43a"><input type="radio" name="project" value="Documentary"><span>Documentary</span></label>
+          <label style="--c:#ff3b30"><input type="radio" name="project" value="Livestream"><span>Livestream</span></label>
+          <label style="--c:#5aa0e6"><input type="radio" name="project" value="Post-production"><span>Post-production</span></label>
+          <label style="--c:#b8b3aa"><input type="radio" name="project" value="Other"><span>Something else</span></label>
         </div>
         <p class="err" id="pf-type-e"></p>
       </fieldset>
 
       <div class="fld">
-        <label class="lbl" for="pf-msg">A few details</label>
-        <textarea id="pf-msg" name="message" rows="4" required placeholder="Dates, location, what you need, anything we should know." aria-describedby="pf-msg-e"></textarea>
+        <label class="lbl" for="pf-msg">Tell us about it</label>
+        <textarea id="pf-msg" name="message" rows="4" required placeholder="What it is, who it is for, and when you need it." aria-describedby="pf-msg-e"></textarea>
         <p class="err" id="pf-msg-e"></p>
       </div>
 
       <div class="pf-ft">
-        <button type="submit" class="bb"><span class="pf-go">Send to our team</span><span aria-hidden="true">↗</span></button>
-        <p>Rather talk? <a href="tel:+12405483771">+1 (240) 548-3771</a></p>
+        <button type="submit" class="bb"><span class="pf-go">Send to the team</span><span aria-hidden="true">↗</span></button>
+        <span class="pf-note">Goes to Ryan, with Marissa copied.</span>
       </div>
     </form>
 
     <div class="pf-done" id="pf-done" role="status" hidden tabindex="-1"></div>
+    </div>
   </div>
 </dialog>
 
@@ -278,7 +306,7 @@
   const dlg = $('#pf'), opener = $('[data-pf-open]');
   if (!dlg || typeof dlg.showModal !== 'function') return;
   const form = $('#pf-form'), done = $('#pf-done'), go = $('.pf-go'), send = $('button[type=submit]', form);
-  const F = { name: $('#pf-name'), email: $('#pf-email'), org: $('#pf-org'), msg: $('#pf-msg') };
+  const F = { name: $('#pf-name'), email: $('#pf-email'), org: $('#pf-org'), phone: $('#pf-phone'), msg: $('#pf-msg') };
   const chips = $('#pf-type'), radios = [...form.querySelectorAll('input[name=project]')];
   let tried = false, busy = false, wasSent = false;
 
@@ -326,18 +354,18 @@
 
   /* Build the email used when the direct send is not available */
   const fields = () => ({
-    name: F.name.value.trim(), email: F.email.value.trim(), org: F.org.value.trim(),
+    name: F.name.value.trim(), email: F.email.value.trim(), org: F.org.value.trim(), phone: F.phone.value.trim(),
     type: (radios.find(r => r.checked) || {}).value || 'Not specified', msg: F.msg.value.trim()
   });
   const subjectOf = d => `New project: ${d.type} · ${d.name}${d.org ? ' (' + d.org + ')' : ''}`;
   const mailtoOf = d => {
     const m = d.msg.replace(/\r?\n/g, '\r\n'), msg = m.length > 1500 ? m.slice(0, 1500) + ' […]' : m;
-    const body = `Name: ${d.name}\r\nEmail: ${d.email}\r\nOrganization: ${d.org || '-'}\r\nProject: ${d.type}\r\n\r\n${msg}\r\n`;
+    const body = `Name: ${d.name}\r\nEmail: ${d.email}\r\nOrganization: ${d.org || '-'}\r\nPhone: ${d.phone || '-'}\r\nProject: ${d.type}\r\n\r\n${msg}\r\n`;
     return `mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subjectOf(d))}&body=${encodeURIComponent(body)}`;
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const showDone = html => { done.innerHTML = html; form.hidden = true; done.hidden = false; done.focus(); };
+  const showDone = (html, cls = '') => { done.className = 'pf-done ' + cls; done.innerHTML = html; form.hidden = true; done.hidden = false; done.focus(); };
   const sent = d => showDone(`
       <h3>Thank you, ${esc(d.name.split(/\s+/)[0])}.</h3>
       <p>Your message is with Ryan and Marissa. We’ll reply to <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>.</p>
@@ -346,7 +374,7 @@
       <h3>Almost there.</h3>
       <p>Your email app is opening with your message ready for Ryan and Marissa. Press send there to finish.</p>
       <p>If nothing opened, use the button below, write to <a href="mailto:${TO}?cc=${CC}">${TO}</a>, or call <a href="tel:+12405483771">${PHONE}</a>.</p>
-      <div class="pf-ft"><a class="bb" href="${esc(href)}"><span>Open my email</span><span aria-hidden="true">↗</span></a><p><a href="#" data-pf-close>Close</a></p></div>`);
+      <div class="pf-ft"><a class="bb" href="${esc(href)}"><span>Open my email</span><span aria-hidden="true">↗</span></a><span class="pf-note"><a href="#" data-pf-close>Close</a></span></div>`, 'mail');
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -370,7 +398,7 @@
       viaMail(d, href);
       location.href = href;
     } finally {
-      busy = false; send.removeAttribute('aria-disabled'); go.textContent = 'Send to our team';
+      busy = false; send.removeAttribute('aria-disabled'); go.textContent = 'Send to the team';
     }
   });
 })();
