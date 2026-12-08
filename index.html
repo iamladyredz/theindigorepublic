@@ -52,17 +52,21 @@
   .reach a b{justify-self:start;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .35s cubic-bezier(.22,1,.36,1)}
   .reach a:hover b,.reach a:focus-visible b,.em:hover a b{background-size:100% 2px}
   .reach a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-  /* Email column: the whole column still opens mail; the Copy button sits above that link */
-  .em{position:relative}
-  .em > a{display:flex;flex-direction:column}
-  .em > a::after{content:"";position:absolute;inset:0}
-  .em .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:11px;margin-bottom:8px}
-  .em .hd small{margin:0}
-  .cp{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:32px;margin:-11px 0;padding:0 12px;border:var(--rule);border-radius:999px;background:#fff;color:var(--ink);font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
-  .cp::after{content:"";position:absolute;inset:-8px}
-  .cp svg{width:12px;height:12px;flex:none}
-  .cp:hover,.cp.on{background:var(--ink);color:#fff}
-  .cp:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  /* Email column: the whole column copies the address (no mail app) */
+  .em{align-items:flex-start;border-top:0;border-right:0;border-bottom:0;border-left:0;background:none;color:inherit;font:inherit;text-align:left;cursor:copy}
+  .reach .em b{display:inline-flex;align-items:center;gap:12px;background:none;padding:0}
+  .reach .em .ad{font:inherit;color:inherit;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .35s cubic-bezier(.22,1,.36,1)}
+  .em:hover .ad,.em:focus-visible .ad{background-size:100% 2px}
+  .em:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .ci{position:relative;flex:none;width:16px;height:16px;color:var(--mute);transition:color .2s}
+  .ci svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s,transform .25s}
+  .ci .k,.on .ci .c{opacity:0;transform:scale(.6)}
+  .on .ci .k{opacity:1;transform:none}
+  .em:hover .ci,.on .ci{color:var(--ink)}
+  .em .sw{display:grid}
+  .em .sw > *{grid-area:1/1;transition:opacity .2s}
+  .em .sw .y,.em.on .sw .n{opacity:0}
+  .em.on .sw .y{opacity:1;color:var(--ink)}
 
   .go{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:48px}
   .bb{display:inline-flex;gap:4px;color:#fff}
@@ -86,18 +90,27 @@
   .pf::backdrop{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
   .pf[open]{animation:pfin .45s cubic-bezier(.22,1,.36,1)}
   @keyframes pfin{from{opacity:0;transform:translateY(16px)}}
-  .pf-in{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);padding:clamp(40px,4.4vw,64px)}
+  .pf-in{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;grid-template-areas:"head form" "dir form";gap:0 clamp(32px,5vw,80px);padding:clamp(40px,4.4vw,64px)}
+  .pf-head{grid-area:head}.pf-dir{grid-area:dir}.pf-r{grid-area:form}
   .pf-live{display:inline-flex;align-items:center;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--fg)}
   .pf-live i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 0 4px rgba(255,59,48,.18);animation:pfblink 1.6s infinite}
   @keyframes pfblink{50%{opacity:.35}}
   .pf h2{margin:18px 0 20px;font:900 clamp(34px,3.7vw,60px)/.9 var(--wide);font-stretch:122%;letter-spacing:-.035em;text-transform:uppercase}
-  .pf-p{max-width:42ch;margin-bottom:32px;font-size:16px;line-height:1.55;color:var(--dim)}
+  .pf-p{max-width:42ch;margin-bottom:28px;font-size:16px;line-height:1.55;color:var(--dim)}
   .pf-people{list-style:none;padding:0}
-  .pf-people li{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid var(--ln)}
-  .pf-people span{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-  .pf-people a{align-self:flex-start;font-size:17px;color:var(--fg);border-bottom:1px solid rgba(241,239,234,.35);transition:color .2s,border-color .2s;overflow-wrap:anywhere}
-  .pf-people a[href^="tel:"]{color:var(--hot2);border-bottom-color:rgba(255,107,94,.35)}
+  .pf-people li{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px 0;border-top:1px solid var(--ln)}
+  .pf-people .who{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+  .pf-people .who b{font-weight:600;color:var(--hot2)}
+  .pf-people a{font-size:17px;color:var(--fg);border-bottom:1px solid rgba(241,239,234,.35);transition:color .2s,border-color .2s}
   .pf-people a:hover{color:#fff;border-bottom-color:#fff}
+  /* Copyable address: click anywhere on it, the icon turns into a tick */
+  .cpy{display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:0;border:0;background:none;color:var(--fg);font:400 17px/1.4 var(--sans);text-align:left;cursor:copy}
+  .cpy .ad{border-bottom:1px solid rgba(241,239,234,.35);overflow-wrap:anywhere;transition:border-color .2s}
+  .cpy .ci{width:14px;height:14px;color:var(--mu)}
+  .cpy:hover .ad{border-bottom-color:var(--fg)}
+  .cpy:hover .ci,.cpy.on .ci{color:var(--fg)}
+  .cpy.on .ci{color:var(--hot2)}
+  .cpy.on .ad{border-bottom-color:var(--hot2)}
   .pf a:focus-visible,.pf button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
   .pf-x{position:absolute;top:20px;right:20px;z-index:1;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(241,239,234,.3);border-radius:50%;background:transparent;color:var(--fg);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
   .pf-x svg{width:13px;height:13px}
@@ -130,7 +143,7 @@
   .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   .pf .bb span{min-height:52px;padding:0 26px;background:rgba(241,239,234,.1);color:var(--fg);font:500 15px/1 var(--sans)}
   .pf .bb span+span{padding:0 16px}
-  .pf .bb:hover span:first-child,.pf .bb:focus-visible span:first-child{background:var(--rec);color:#0b0b0b}
+  .pf .bb:hover span:first-child,.pf .bb:focus-visible span:first-child,.pf .bb.on span:first-child{background:var(--rec);color:#0b0b0b}
   .pf-ft{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
   .pf-note{font-size:13px;color:var(--mu)}
   .pf-note a{color:var(--fg);border-bottom:1px solid rgba(241,239,234,.35)}
@@ -140,6 +153,10 @@
   .pf-done h3{font:900 clamp(24px,2.4vw,34px)/.95 var(--wide);font-stretch:118%;letter-spacing:-.025em;text-transform:uppercase}
   .pf-done p{max-width:48ch;font-size:16px;line-height:1.55;color:var(--dim)}
   .pf-done p a{color:var(--fg);border-bottom:1px solid rgba(241,239,234,.35);overflow-wrap:anywhere}
+  .pf-addr{display:grid;gap:12px;list-style:none;padding:16px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+  .pf-addr li{display:flex;align-items:baseline;gap:16px}
+  .pf-addr li > span{flex:none;width:24px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+  .pf-done .pf-note a{margin-right:4px}
 
   .rise{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.22,1,.36,1) forwards}
   .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
@@ -148,19 +165,27 @@
     .reach{grid-template-columns:1fr}
     .reach > *{padding:24px 0}
     .reach > * + *{padding-left:0;border-left:0;border-top:var(--rule)}
-    .pf-in{grid-template-columns:1fr;gap:32px}
-    .pf h2{font-size:clamp(30px,7.4vw,48px);margin:16px 0}
+    .pf-in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"head" "form" "dir";gap:32px}
+    .pf h2{font-size:clamp(44px,9vw,72px);margin:20px 0 18px}
     .pf-p{margin-bottom:0}
-    .pf-people{display:none}
   }
   @media (max-width:640px){
     .top{padding-top:24px}.status{display:none}
-    h1{font-size:10.4vw}
+    main{justify-content:flex-start;padding-top:40px}
+    h1{font-size:clamp(44px,15.6vw,96px);line-height:.9}
+    h1 .ln{display:inline;white-space:normal}
+    h1 .ln:first-child::after{content:" "}
+    .pill{white-space:nowrap}
     .lede{margin-top:24px}.reach{margin-top:48px}.go{margin-top:40px}
-    .pf{width:calc(100% - 16px);max-height:calc(100svh - 16px)}
-    .pf-in{padding:56px 24px 32px}
+    /* The form opens full screen on phones */
+    .pf{width:100%;height:100%;max-height:none;border:0}
+    .pf-in{min-height:100%;padding:24px 20px 40px;gap:36px}
     .pf-x{top:12px;right:12px}
+    .pf-live{min-height:40px;padding-right:56px}
+    .pf h2{margin:12px 0 16px;font-size:13.4vw;line-height:.88}
     .pf-2{grid-template-columns:1fr}
+    .pf-done{padding:20px 16px 24px}
+    .pf-addr li{flex-direction:column;gap:6px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
@@ -177,12 +202,12 @@
   <p class="lede rise d2">We’re putting the final cut on our new website. In the meantime, our team is booking film, documentary, livestream and post-production work across Washington, D.C., Maryland and Virginia. Reach out any time.</p>
 
   <div class="reach rise d3">
-    <div class="em">
-      <p class="hd"><small>Email</small><button type="button" class="cp" data-copy="info@theindigorepublic.com" aria-label="Copy email address info@theindigorepublic.com"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.75" y="3.75" width="7.5" height="7.5"/><path d="M8.25 1H1v7.25"/></svg><span class="cp-t">Copy</span></button></p>
-      <a href="mailto:info@theindigorepublic.com"><b id="em-addr">info@theindigorepublic.com</b></a>
-      <span>A producer replies to every message.</span>
-      <span class="sr" id="cp-msg" role="status" aria-live="polite"></span>
-    </div>
+    <button type="button" class="em" data-copy="info@theindigorepublic.com" aria-label="Copy email address info@theindigorepublic.com">
+      <small>Email</small>
+      <b><span class="ad">info@theindigorepublic.com</span><i class="ci" aria-hidden="true"><svg class="c" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9.5" height="9.5"/><path d="M11 1.5H1.5V11"/></svg><svg class="k" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8.5l4 4L14 3.5"/></svg></i></b>
+      <span class="sw"><span class="n">A producer replies to every message.</span><span class="y" aria-hidden="true">Copied. Paste it into any email.</span></span>
+    </button>
+    <p class="sr" id="cp-msg" role="status" aria-live="polite"></p>
     <a href="tel:+12405483771"><small>Call</small><b>+1 (240) 548-3771</b><span>Talk to a person, not a form.</span></a>
     <div><small>Where</small><b>Washington, D.C.</b><span>D.C., Maryland, Virginia and across the U.S.</span></div>
   </div>
@@ -200,14 +225,17 @@
   <div class="pf-in">
     <button type="button" class="pf-x" data-pf-close aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
 
-    <div class="pf-l">
+    <div class="pf-head">
       <p class="pf-live"><i aria-hidden="true"></i>Start a project</p>
       <h2 id="pf-title">Tell us what you’re working on.</h2>
       <p class="pf-p" id="pf-sub">This goes straight to Ryan and Marissa. A producer reads every message and replies with a plain answer on what it takes.</p>
-      <ul class="pf-people">
-        <li><span>Ryan Jordan · Co-founder and CEO, director</span><a href="mailto:ryan@theindigorepublic.com">ryan@theindigorepublic.com</a></li>
-        <li><span>Marissa Arguijo · Co-founder, producer</span><a href="mailto:marissa@theindigorepublic.com">marissa@theindigorepublic.com</a></li>
-        <li><span>Phone</span><a href="tel:+12405483771">+1 (240) 548-3771</a></li>
+    </div>
+
+    <div class="pf-dir">
+      <ul class="pf-people" aria-label="Reach the team directly">
+        <li><p class="who"><b>Ryan Jordan</b> · Co-founder and CEO, director</p><button type="button" class="cpy" data-copy="ryan@theindigorepublic.com" aria-label="Copy Ryan’s email address, ryan@theindigorepublic.com"><span class="ad">ryan@theindigorepublic.com</span><i class="ci" aria-hidden="true"><svg class="c" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9.5" height="9.5"/><path d="M11 1.5H1.5V11"/></svg><svg class="k" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8.5l4 4L14 3.5"/></svg></i></button></li>
+        <li><p class="who"><b>Marissa Argüijo</b> · Co-founder, producer</p><button type="button" class="cpy" data-copy="marissa@theindigorepublic.com" aria-label="Copy Marissa’s email address, marissa@theindigorepublic.com"><span class="ad">marissa@theindigorepublic.com</span><i class="ci" aria-hidden="true"><svg class="c" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9.5" height="9.5"/><path d="M11 1.5H1.5V11"/></svg><svg class="k" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8.5l4 4L14 3.5"/></svg></i></button></li>
+        <li><p class="who">Phone</p><a href="tel:+12405483771">+1 (240) 548-3771</a></li>
       </ul>
     </div>
 
@@ -269,6 +297,7 @@
 
     <div class="pf-done" id="pf-done" role="status" hidden tabindex="-1"></div>
     </div>
+    <p class="sr" id="pf-msg-live" role="status" aria-live="polite"></p>
   </div>
 </dialog>
 
@@ -277,29 +306,39 @@
   const $ = (s, r = document) => r.querySelector(s);
   const TO = 'ryan@theindigorepublic.com', CC = 'marissa@theindigorepublic.com', PHONE = '+1 (240) 548-3771';
 
-  /* Copy the email address */
-  const cp = $('.cp'), cpT = $('.cp-t'), cpMsg = $('#cp-msg'), addr = $('#em-addr');
-  let cpTimer;
-  const flash = (label, say) => {
-    cpT.textContent = label; cp.classList.add('on'); cpMsg.textContent = say;
-    clearTimeout(cpTimer);
-    cpTimer = setTimeout(() => { cpT.textContent = 'Copy'; cp.classList.remove('on'); cpMsg.textContent = ''; }, 2400);
-  };
-  cp.addEventListener('click', async e => {
-    e.preventDefault(); e.stopPropagation();
-    const value = cp.dataset.copy;
+  /* Copy to the clipboard. Every address on the page copies; nothing opens a mail app. */
+  const copyText = async (value, host = document.body) => {
     try {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('no clipboard');
-      await navigator.clipboard.writeText(value);
-      flash('Copied', 'Email address copied.');
+      if (!navigator.clipboard || !navigator.clipboard.writeText || !window.isSecureContext) throw 0;
+      await navigator.clipboard.writeText(value); return true;
     } catch (_) {
-      const range = document.createRange(); range.selectNodeContents(addr);
-      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      const t = document.createElement('textarea');
+      t.value = value; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+      host.appendChild(t); t.select(); t.setSelectionRange(0, value.length);
       let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
-      if (ok) { sel.removeAllRanges(); flash('Copied', 'Email address copied.'); }
-      else if (matchMedia('(pointer:coarse)').matches) flash('Selected', 'Email address selected. Use Copy from the menu.');
-      else { const k = /Mac|iP/.test(navigator.platform) ? '⌘C' : 'Ctrl+C'; flash('Press ' + k, 'Email address selected. Press ' + k + ' to copy.'); }
+      t.remove(); return ok;
     }
+  };
+  const timers = new WeakMap();
+  const flash = (el, live, say) => {
+    el.classList.add('on'); if (live) live.textContent = say;
+    clearTimeout(timers.get(el));
+    timers.set(el, setTimeout(() => { el.classList.remove('on'); if (live) live.textContent = ''; }, 2600));
+  };
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    e.preventDefault();
+    const inDlg = b.closest('dialog'), live = inDlg ? $('#pf-msg-live') : $('#cp-msg');
+    const ok = await copyText(b.dataset.copy, inDlg || document.body);
+    b.focus({ preventScroll: true });
+    const isMsg = b.hasAttribute('data-copy-msg');
+    if (ok && isMsg) {
+      const lab = b.querySelector('span'); lab.textContent = 'Copied';
+      flash(b, live, 'Your message is copied.');
+      setTimeout(() => { lab.textContent = 'Copy my message'; }, 2600);
+    } else if (ok) flash(b, live, b.dataset.copy + ' copied.');
+    else if (live) live.textContent = isMsg ? 'Copy didn’t work here. Select the text in the form instead.' : 'Copy didn’t work here. The address is ' + b.dataset.copy + '.';
   });
 
   /* Start a project dialog. Without JavaScript, or without <dialog> support, the button stays a plain email link. */
@@ -352,16 +391,19 @@
   };
   form.addEventListener('input', () => { if (tried) { const a = document.activeElement; check(); if (a && dlg.contains(a)) a.focus(); } });
 
-  /* Build the email used when the direct send is not available */
+  /* The message as plain text, for copying when the direct send is not available */
   const fields = () => ({
     name: F.name.value.trim(), email: F.email.value.trim(), org: F.org.value.trim(), phone: F.phone.value.trim(),
     type: (radios.find(r => r.checked) || {}).value || 'Not specified', msg: F.msg.value.trim()
   });
   const subjectOf = d => `New project: ${d.type} · ${d.name}${d.org ? ' (' + d.org + ')' : ''}`;
-  const mailtoOf = d => {
-    const m = d.msg.replace(/\r?\n/g, '\r\n'), msg = m.length > 1500 ? m.slice(0, 1500) + ' […]' : m;
-    const body = `Name: ${d.name}\r\nEmail: ${d.email}\r\nOrganization: ${d.org || '-'}\r\nPhone: ${d.phone || '-'}\r\nProject: ${d.type}\r\n\r\n${msg}\r\n`;
-    return `mailto:${TO}?cc=${CC}&subject=${encodeURIComponent(subjectOf(d))}&body=${encodeURIComponent(body)}`;
+  const bodyOf = d => `Name: ${d.name}\nEmail: ${d.email}\nOrganization: ${d.org || '-'}\nPhone: ${d.phone || '-'}\nProject: ${d.type}\n\n${d.msg}\n`;
+  const webMail = d => {
+    const q = encodeURIComponent, su = q(subjectOf(d)), body = q(bodyOf(d).slice(0, 1600));
+    return {
+      gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${q(TO)}&cc=${q(CC)}&su=${su}&body=${body}`,
+      outlook: `https://outlook.office.com/mail/deeplink/compose?to=${q(TO)}&cc=${q(CC)}&subject=${su}&body=${body}`
+    };
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -370,11 +412,22 @@
       <h3>Thank you, ${esc(d.name.split(/\s+/)[0])}.</h3>
       <p>Your message is with Ryan and Marissa. We’ll reply to <a href="mailto:${esc(d.email)}">${esc(d.email)}</a>.</p>
       <div class="pf-ft"><button type="button" class="bb" data-pf-close><span>Close</span><span aria-hidden="true">×</span></button></div>`);
-  const viaMail = (d, href) => showDone(`
-      <h3>Almost there.</h3>
-      <p>Your email app is opening with your message ready for Ryan and Marissa. Press send there to finish.</p>
-      <p>If nothing opened, use the button below, write to <a href="mailto:${TO}?cc=${CC}">${TO}</a>, or call <a href="tel:+12405483771">${PHONE}</a>.</p>
-      <div class="pf-ft"><a class="bb" href="${esc(href)}"><span>Open my email</span><span aria-hidden="true">↗</span></a><span class="pf-note"><a href="#" data-pf-close>Close</a></span></div>`, 'mail');
+  const addr = (v, who) => `<button type="button" class="cpy" data-copy="${v}" aria-label="Copy ${who}’s email address, ${v}"><span class="ad">${v}</span><i class="ci" aria-hidden="true"><svg class="c" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9.5" height="9.5"/><path d="M11 1.5H1.5V11"/></svg><svg class="k" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8.5l4 4L14 3.5"/></svg></i></button>`;
+  const notSent = d => {
+    const w = webMail(d);
+    showDone(`
+      <h3>It didn’t go through.</h3>
+      <p>Our form service isn’t answering right now, so your message wasn’t sent. Nothing is lost: copy it below and email it to Ryan, with Marissa copied. Or call <a href="tel:+12405483771">${PHONE}</a>.</p>
+      <div class="pf-ft"><button type="button" class="bb" data-copy="${esc('Subject: ' + subjectOf(d) + '\n\n' + bodyOf(d))}" data-copy-msg><span>Copy my message</span><span aria-hidden="true">⧉</span></button></div>
+      <ul class="pf-addr">
+        <li><span>To</span>${addr(TO, 'Ryan')}</li>
+        <li><span>Cc</span>${addr(CC, 'Marissa')}</li>
+      </ul>
+      <p class="pf-note">Or open it ready to send in <a href="${esc(w.gmail)}" target="_blank" rel="noopener">Gmail ↗</a> or <a href="${esc(w.outlook)}" target="_blank" rel="noopener">Outlook ↗</a> · <a href="#" data-pf-back>Back to the form</a></p>`, 'mail');
+  };
+  done.addEventListener('click', e => {
+    if (e.target.closest('[data-pf-back]')) { e.preventDefault(); reset(); F.msg.focus(); }
+  });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -394,9 +447,7 @@
       if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'HTTP ' + r.status);
       sent(d); wasSent = true;
     } catch (err) {
-      const href = mailtoOf(d);
-      viaMail(d, href);
-      location.href = href;
+      notSent(d);
     } finally {
       busy = false; send.removeAttribute('aria-disabled'); go.textContent = 'Send to the team';
     }
