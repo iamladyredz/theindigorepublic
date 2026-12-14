@@ -162,24 +162,36 @@
   .d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
   @keyframes rise{to{opacity:1;transform:none}}
 
-  /* FAQ: text only, answers taken from the new site's FAQ page */
-  .faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,6vw,112px);padding:clamp(64px,9vw,128px) var(--pad);border-top:var(--rule)}
-  .faq-h .lab{margin-bottom:24px}
-  .faq h2{font:700 clamp(36px,4.4vw,72px)/.95 var(--wide);letter-spacing:-.04em;text-transform:uppercase}
-  .faq-h p{max-width:32ch;margin-top:24px;font-size:16px;line-height:1.55;color:var(--mute)}
-  .faq-h p a{color:var(--ink);border-bottom:2px solid var(--ink)}
-  .faq-l{border-bottom:var(--rule)}
-  .faq details{border-top:var(--rule)}
-  .faq summary{position:relative;display:block;padding:24px 56px 24px 0;font:600 clamp(18px,1.5vw,21px)/1.35 var(--sans);letter-spacing:-.005em;cursor:pointer;list-style:none}
-  .faq summary::-webkit-details-marker{display:none}
-  .faq summary::before,.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:16px;height:2px;margin-top:-1px;background:var(--ink);transition:transform .3s cubic-bezier(.22,1,.36,1)}
-  .faq summary::after{transform:rotate(90deg)}
-  .faq details[open] summary::after{transform:none}
-  .faq summary:hover{color:var(--rec)}
-  .faq summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-  .faq details p{max-width:60ch;padding:0 56px 28px 0;font-size:17px;line-height:1.6;color:var(--text)}
+  /* FAQ: a popup opened from the header ("Got questions?"), the Start row, or theindigorepublic.com/#faq.
+     Text only; answers taken from the new site's FAQ page. */
+  .top-r{display:flex;align-items:center;gap:12px}
+  .fq-btn{display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 5px 0 18px;border-radius:999px;background:var(--ink);color:#fff;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s}
+  .fq-btn b{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--rec);color:var(--ink);font-weight:700;letter-spacing:.14em;transition:background .25s,color .25s}
+  .fq-btn:hover,.fq-btn:focus-visible{background:var(--rec);color:var(--ink)}
+  .fq-btn:hover b,.fq-btn:focus-visible b{background:var(--ink);color:#fff}
+  .fq-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .fq-in{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:32px clamp(32px,5vw,80px);padding:clamp(40px,4.4vw,64px)}
+  .fq-head{align-self:start}
+  .fq h2{outline:none}
+  .fq h2 em{font-style:normal;color:var(--hot)}
+  .fq .pf-ft{margin-top:4px}
+  .fq-call{font-size:15px;color:var(--dim);border-bottom:1px solid rgba(241,239,234,.35);transition:color .2s,border-color .2s}
+  .fq-call:hover{color:#fff;border-bottom-color:#fff}
+  .fq-l{margin-top:56px;border-bottom:1px solid var(--ln)}
+  .fq details{border-top:1px solid var(--ln)}
+  .fq summary{position:relative;display:block;padding:20px 48px 20px 0;font:600 clamp(17px,1.4vw,19px)/1.35 var(--sans);letter-spacing:-.005em;cursor:pointer;list-style:none;transition:color .2s}
+  .fq summary::-webkit-details-marker{display:none}
+  .fq summary::before,.fq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:2px;margin-top:-1px;background:var(--fg);transition:transform .3s cubic-bezier(.22,1,.36,1),background .2s}
+  .fq summary::after{transform:rotate(90deg)}
+  .fq details[open] summary::after{transform:none}
+  .fq summary:hover,.fq details[open] summary{color:var(--hot2)}
+  .fq summary:hover::before,.fq summary:hover::after,.fq details[open] summary::before{background:var(--hot2)}
+  .fq details p{max-width:58ch;padding:0 48px 24px 0;font-size:16px;line-height:1.6;color:var(--dim)}
+  /* Without JavaScript the #faq link still shows the answers */
+  html:not(.js) #faq:target{display:block;position:fixed;inset:16px;z-index:10;width:auto;max-height:none}
   @media (max-width:860px){
-    .faq{grid-template-columns:1fr}
+    .fq-in{grid-template-columns:minmax(0,1fr);gap:28px}
+    .fq-l{margin-top:0}
     .reach{grid-template-columns:1fr}
     .reach > *{padding:24px 0}
     .reach > * + *{padding-left:0;border-left:0;border-top:var(--rule)}
@@ -188,7 +200,10 @@
     .pf-p{margin-bottom:0}
   }
   @media (max-width:640px){
-    .faq summary{padding-right:40px}.faq details p{padding-right:0}
+    .fq-in{padding:24px 20px 40px}
+    .pf.fq h2{font-size:10.6vw}
+    .fq details p{padding-right:0}
+    .top-r .fq-btn{height:36px;padding-left:14px;gap:10px}
     .top{padding-top:24px}.status{display:none}
     main{justify-content:flex-start;padding-top:40px}
     h1{font-size:clamp(44px,15.6vw,96px);line-height:.9}
@@ -212,7 +227,10 @@
 <body>
 <header class="top">
   <a class="logo" href="./" aria-label="The Indigo Republic"><img src="assets/cs/indigo-logo.png" alt="The Indigo Republic" width="100" height="65"></a>
-  <p class="status"><i aria-hidden="true"></i>New site in production</p>
+  <div class="top-r">
+    <p class="status"><i aria-hidden="true"></i>New site in production</p>
+    <a class="fq-btn" href="#faq" data-fq-open aria-haspopup="dialog" aria-label="Got questions? Read the FAQ">Got questions?<b>FAQ</b></a>
+  </div>
 </header>
 
 <main id="main">
@@ -231,16 +249,26 @@
     <div><small>Where</small><b>Washington, D.C.</b><span>D.C., Maryland, Virginia and across the U.S.</span></div>
   </div>
 
-  <p class="go rise d4"><a class="bb" href="mailto:ryan@theindigorepublic.com?cc=marissa@theindigorepublic.com&amp;subject=New%20project" data-pf-open aria-haspopup="dialog"><span>Start a project</span><span aria-hidden="true">↗</span></a><a class="ul" href="tel:+12405483771">Call +1 (240) 548-3771</a></p>
+  <p class="go rise d4"><a class="bb" href="mailto:ryan@theindigorepublic.com?cc=marissa@theindigorepublic.com&amp;subject=New%20project" data-pf-open aria-haspopup="dialog"><span>Start a project</span><span aria-hidden="true">↗</span></a><a class="ul" href="tel:+12405483771">Call +1 (240) 548-3771</a><a class="ul" href="#faq" data-fq-open aria-haspopup="dialog">Read the FAQ</a></p>
 </main>
 
-<section class="faq" id="faq" aria-labelledby="faq-title">
-  <div class="faq-h">
-    <p class="lab"><i aria-hidden="true"></i>FAQ</p>
-    <h2 id="faq-title">Straight answers</h2>
-    <p>Anything else? Call <a href="tel:+12405483771">+1 (240) 548-3771</a> and talk to a person.</p>
-  </div>
-  <div class="faq-l">
+
+<footer>
+  <span>© The Indigo Republic 2026</span>
+  <span>Film · Documentary · Livestream · Post-production</span>
+  <a href="https://www.instagram.com/theindigorepublic/" target="_blank" rel="noopener">Instagram ↗</a>
+</footer>
+
+<dialog class="pf fq" id="faq" aria-labelledby="fq-title">
+  <div class="fq-in">
+    <a href="#" class="pf-x" data-fq-close aria-label="Close the FAQ"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></a>
+    <div class="fq-head">
+      <p class="pf-live"><i aria-hidden="true"></i>FAQ</p>
+      <h2 id="fq-title" tabindex="-1">Got questions<em>?</em> Straight answers.</h2>
+      <p class="pf-p">What people ask us most, in plain words. Didn’t see yours? Ask the team directly.</p>
+      <div class="pf-ft"><a class="bb" href="mailto:ryan@theindigorepublic.com?subject=A%20question" data-pf-open aria-haspopup="dialog"><span>Ask us directly</span><span aria-hidden="true">↗</span></a><a class="fq-call" href="tel:+12405483771">Or call +1 (240) 548-3771</a></div>
+    </div>
+    <div class="fq-l">
       <details><summary>What does The Indigo Republic do?</summary><p>We’re a woman-owned film, documentary and livestream production studio in Washington, D.C. We help nonprofits, companies, public agencies and artists tell the story behind their work, from a single interview to a staged production. Our team has worked on GRAMMY®-winning and Telly Award-winning projects, and our own films stream on Prime Video, Apple TV, BET Her and cable TV.</p></details>
       <details><summary>Where do you work?</summary><p>We cover Washington, D.C., Maryland and Virginia every day, and have produced in Georgia, Florida, Texas and California. Our national crew network lets us staff shoots anywhere in the U.S.</p></details>
       <details><summary>How much does a video cost?</summary><p>It depends on scope, crew and schedule. We work with budgets from lean social content to multi-day productions, and send a written quote after a free 15-minute call. Nothing is booked until you approve it.</p></details>
@@ -249,14 +277,9 @@
       <details><summary>Are your videos Section 508 compliant?</summary><p>Yes. Every video ships with captions, and we provide transcripts and audio description so deliverables meet Section 508. Captions in other languages are available.</p></details>
       <details><summary>Who owns the footage? Can we reuse it?</summary><p>We set up every project so you have the usage rights you need: ads, social clips, behind-the-scenes and future edits. We also hand over an organized clip library so your team can find and reuse footage.</p></details>
       <details><summary>Can you finish footage we already shot?</summary><p>Yes. Send a locked cut or raw footage; we edit, conform, grade, mix and deliver every version you need.</p></details>
+    </div>
   </div>
-</section>
-
-<footer>
-  <span>© The Indigo Republic 2026</span>
-  <span>Film · Documentary · Livestream · Post-production</span>
-  <a href="https://www.instagram.com/theindigorepublic/" target="_blank" rel="noopener">Instagram ↗</a>
-</footer>
+</dialog>
 
 <dialog class="pf" id="pf" aria-labelledby="pf-title" aria-describedby="pf-sub">
   <div class="pf-in">
@@ -340,6 +363,7 @@
 
 <script>
 (() => {
+  document.documentElement.classList.add('js');
   const $ = (s, r = document) => r.querySelector(s);
   const TO = 'ryan@theindigorepublic.com', CC = 'marissa@theindigorepublic.com', PHONE = '+1 (240) 548-3771';
 
@@ -379,22 +403,58 @@
   });
 
   /* Start a project dialog. Without JavaScript, or without <dialog> support, the button stays a plain email link. */
-  const dlg = $('#pf'), opener = $('[data-pf-open]');
+  const dlg = $('#pf'), openers = [...document.querySelectorAll('[data-pf-open]')];
   if (!dlg || typeof dlg.showModal !== 'function') return;
   const form = $('#pf-form'), done = $('#pf-done'), go = $('.pf-go'), send = $('button[type=submit]', form);
   const F = { name: $('#pf-name'), email: $('#pf-email'), org: $('#pf-org'), phone: $('#pf-phone'), msg: $('#pf-msg') };
   const chips = $('#pf-type'), radios = [...form.querySelectorAll('input[name=project]')];
-  let tried = false, busy = false, wasSent = false;
+  let tried = false, busy = false, wasSent = false, back = openers[0];
 
+  /* FAQ popup */
+  const fq = $('#faq'), fqOpeners = [...document.querySelectorAll('[data-fq-open]')];
+  let fqBack = fqOpeners[0], handoff = false;
+  const openFaq = from => {
+    fqBack = from || fqOpeners[0];
+    if (!fq.open) fq.showModal();
+    fq.scrollTop = 0; $('#fq-title').focus();
+  };
+  fqOpeners.forEach(o => o.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault(); openFaq(o);
+  }));
+  fq.addEventListener('close', () => {
+    if (location.hash === '#faq') history.replaceState(null, '', location.pathname + location.search);
+    if (!handoff && fqBack) fqBack.focus();
+    handoff = false;
+  });
+  fq.addEventListener('click', e => {
+    if (e.target.closest('[data-fq-close]')) { e.preventDefault(); fq.close(); return; }
+    if (e.target !== fq) return;
+    const r = fq.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) fq.close();
+  });
+  fq.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const list = [...fq.querySelectorAll('a[href],summary')].filter(el => el.getClientRects().length);
+    const first = list[0], last = list[list.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !fq.contains(document.activeElement) || document.activeElement.id === 'fq-title')) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  const fromHash = () => { if (location.hash === '#faq') openFaq(); };
+  addEventListener('hashchange', fromHash); fromHash();
+
+  /* Start a project form */
   const reset = () => { form.hidden = false; done.hidden = true; done.innerHTML = ''; };
-  opener.addEventListener('click', e => {
+  openers.forEach(o => o.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
+    back = o;
+    if (fq.open && fq.contains(o)) { handoff = true; back = fqBack; fq.close(); }
     if (!done.hidden) { if (wasSent) { form.reset(); tried = false; clearErrs(); } reset(); wasSent = false; }
     dlg.showModal();
     F.name.focus();
-  });
-  dlg.addEventListener('close', () => { opener.focus(); });
+  }));
+  dlg.addEventListener('close', () => { if (back) back.focus(); });
   dlg.addEventListener('click', e => {
     if (e.target.closest('[data-pf-close]')) { e.preventDefault(); dlg.close(); return; }
     if (e.target !== dlg) return;
