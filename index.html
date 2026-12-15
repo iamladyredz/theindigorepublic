@@ -288,7 +288,7 @@
     <div class="pf-head">
       <p class="pf-live"><i aria-hidden="true"></i>Start a project</p>
       <h2 id="pf-title">Tell us what you’re working on.</h2>
-      <p class="pf-p" id="pf-sub">This goes straight to Ryan. A producer reads every message and replies with a plain answer on what it takes.</p>
+      <p class="pf-p" id="pf-sub">This goes straight to Ryan and Marissa. A producer reads every message and replies with a plain answer on what it takes.</p>
     </div>
 
     <div class="pf-dir">
@@ -301,7 +301,8 @@
 
     <div class="pf-r">
     <form id="pf-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-      <input type="hidden" name="access_key" value="3e4908d9-08db-45bd-a82a-84230a244235">
+      <!-- One Web3Forms key per inbox (the free plan sends each key to one address): Ryan first, then Marissa -->
+      <input type="hidden" name="access_key" value="3e4908d9-08db-45bd-a82a-84230a244235" data-keys="3e4908d9-08db-45bd-a82a-84230a244235 f9f93a4d-104b-4d60-83db-4ab4fc2fe88f">
       <input type="hidden" name="subject" value="New project enquiry from theindigorepublic.com">
       <input type="hidden" name="from_name" value="The Indigo Republic website">
       <input type="hidden" name="redirect" value="https://theindigorepublic.com/">
@@ -351,7 +352,7 @@
 
       <div class="pf-ft">
         <button type="submit" class="bb"><span class="pf-go">Send to the team</span><span aria-hidden="true">↗</span></button>
-        <span class="pf-note">Goes straight to Ryan’s inbox.</span>
+        <span class="pf-note">Goes straight to Ryan and Marissa.</span>
       </div>
     </form>
 
@@ -507,7 +508,7 @@
   const showDone = (html, cls = '') => { done.className = 'pf-done ' + cls; done.innerHTML = html; form.hidden = true; done.hidden = false; done.focus(); };
   const sent = d => showDone(`
       <h3>Thank you, ${esc(d.name.split(/\s+/)[0])}.</h3>
-      <p>Your message is with Ryan. We’ll reply to <b>${esc(d.email)}</b>.</p>
+      <p>Your message is with Ryan and Marissa. We’ll reply to <b>${esc(d.email)}</b>.</p>
       <div class="pf-ft"><button type="button" class="bb" data-pf-close><span>Close</span><span aria-hidden="true">×</span></button></div>`);
   const addr = (v, who) => `<button type="button" class="cpy" data-copy="${v}" aria-label="Copy ${who}’s email address, ${v}"><span class="ad">${v}</span><i class="ci" aria-hidden="true"><svg class="c" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="9.5" height="9.5"/><path d="M11 1.5H1.5V11"/></svg><svg class="k" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8.5l4 4L14 3.5"/></svg></i></button>`;
   const notSent = d => {
@@ -537,11 +538,18 @@
     const fd = new FormData(form);
     fd.set('subject', subjectOf(d)); fd.set('replyto', d.email); fd.delete('redirect'); fd.delete('botcheck');
     try {
-      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 15000);
-      const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: fd, signal: ac.signal });
-      clearTimeout(t);
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'HTTP ' + r.status);
+      // Send one copy per inbox. If at least one arrives, the visitor's message is safe.
+      const keys = form.access_key.dataset.keys.split(/\s+/).filter(Boolean);
+      const one = async key => {
+        const body = new FormData(); fd.forEach((v, k) => body.append(k, v)); body.set('access_key', key);
+        const ac = new AbortController(), t = setTimeout(() => ac.abort(), 15000);
+        const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body, signal: ac.signal });
+        clearTimeout(t);
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'HTTP ' + r.status);
+      };
+      const res = await Promise.allSettled(keys.map(one));
+      if (!res.some(x => x.status === 'fulfilled')) throw new Error('not sent');
       sent(d); wasSent = true;
     } catch (err) {
       notSent(d);
